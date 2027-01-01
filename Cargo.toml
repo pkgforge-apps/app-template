@@ -16,7 +16,7 @@ exclude = ["/docs", "/scripts", "/.github", "/.agents", "/.claude"]
 appimage = false
 
 [dependencies]
-eframe = { version = "0.37.0", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "glow", "links", "wayland", "x11"] }
+eframe = { version = "0.38.1", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "glow", "links", "wayland", "x11"] }
 
 [build-dependencies]
 winresource = "0.1.34"
