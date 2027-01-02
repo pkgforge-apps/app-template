@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
 Name=App Template
-Comment=A lightweight native desktop app built with egui
+Comment=A lightweight native desktop app
 Exec=app-template
 Icon=app-template
 Terminal=false

@@ -7,8 +7,7 @@ Pick the file for your system. Every link points at the latest release.
 ## Linux
 
 The `.onelf` file is a single executable that carries its own libraries,
-graphics drivers included, so it runs on any distribution, musl ones
-like Alpine too:
+so it runs on any distribution, musl ones like Alpine too:
 
 ```sh
 chmod +x app-template-x86_64-linux.onelf
@@ -43,8 +42,7 @@ chmod +x app-template-anylinux-x86_64.AppImage
 <!-- /AppImage -->
 
 The `.tar.xz` archive holds the plain binary with its desktop entry and
-icons under `share/`. It uses the display libraries your system already
-has.
+icons under `share/`. It uses the libraries your system already has.
 
 ## macOS
 

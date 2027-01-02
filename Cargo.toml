@@ -2,7 +2,7 @@
 name = "app-template"
 version = "0.1.0"
 edition = "2024"
-description = "A lightweight native desktop app built with egui"
+description = "A lightweight native desktop app"
 license = "MIT"
 repository = "https://github.com/pkgforge-apps/app-template"
 homepage = "https://pkgforge-apps.github.io/app-template/"
@@ -16,7 +16,12 @@ exclude = ["/docs", "/scripts", "/.github", "/.agents", "/.claude"]
 appimage = false
 
 [dependencies]
-eframe = { version = "0.37.0", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "glow", "links", "wayland", "x11"] }
+png = { version = "0.18.1", default-features = false }
+smudge = { version = "0.8.1", default-features = false, features = ["window", "a11y", "bundled-fonts"] }
+
+[features]
+# Turned on by `cargo smudge dev`, which patches the running app on save.
+hot-reload = ["smudge/hot-reload"]
 
 [build-dependencies]
 winresource = "0.1.34"

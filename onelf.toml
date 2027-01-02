@@ -6,7 +6,7 @@ name = "app-template"
 command = "bin/app-template"
 output = "app-template.onelf"
 version = "0.0.0"
-description = "A lightweight native desktop app built with egui"
+description = "A lightweight native desktop app"
 license = "MIT"
 homepage = "https://github.com/pkgforge-apps/app-template"
 
@@ -17,22 +17,7 @@ payload = "stipple"
 [bundle]
 strip = true
 scan-dlopen = true
-# Mesa from the build host, so the app draws on hosts with no usable GL:
-# musl distributions, minimal VMs and containers. NVIDIA's driver still
-# comes from the host when it is installed.
-gl = true
-dri = true
-# winit draws its own Wayland decorations and never loads libdecor, whose
-# GTK plugin would otherwise pull GTK, cairo and pango into the bundle.
-no-gtk = true
-exclude = ["libdecor"]
-# winit and xkbcommon-dl load the X11 stack by name at runtime, so the
-# string scan cannot see it.
-include = [
-  "libX11.so.6",
-  "libX11-xcb.so.1",
-  "libXcursor.so.1",
-  "libXi.so.6",
-  "libXrandr.so.2",
-  "libxkbcommon-x11.so.0",
-]
+# smudge draws on the CPU and speaks Wayland and X11 itself, so the bundle
+# carries no Mesa and no display libraries.
+gl = false
+dri = false

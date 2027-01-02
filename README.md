@@ -4,7 +4,7 @@
 
 <h1 align="center">App Template</h1>
 
-<p align="center">A lightweight native desktop app built with egui</p>
+<p align="center">A lightweight native desktop app</p>
 
 <p align="center">
   <a href="https://pkgforge-apps.github.io/app-template/">Documentation</a> |

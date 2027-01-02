@@ -11,8 +11,8 @@ then.
 
 ## 1. Settle the identity
 
-You need three values. Ask the user for any that are not given; do not
-invent them.
+You need three values and the GUI library. Ask the user for any value
+that is not given; do not invent them.
 
 - **name**: crate, binary, repository and Linux app id. Lowercase
   letters, digits and dashes, such as `mdview`. It should match the
@@ -21,6 +21,8 @@ invent them.
   `MD View`.
 - **description**: one line, no trailing period, such as
   `A fast Markdown viewer`.
+- **GUI library**: smudge, unless the user asks for egui or the app needs
+  something smudge lacks. `AGENTS.md` says how to choose.
 
 ## 2. Rename
 
@@ -28,8 +30,12 @@ invent them.
 scripts/bootstrap.sh <name> "<display name>" "<description>"
 ```
 
-It rewrites the placeholders in the manifest, sources, packaging, onelf
-recipe, README and docs, then deletes itself. Review the diff.
+For an egui app, pass `--egui` before the name. That puts the files in
+`templates/egui` over the smudge ones.
+
+The script rewrites the placeholders in the manifest, sources, packaging,
+onelf recipe, README and docs, removes `templates/` and the template's
+own CI workflow, then deletes itself. Review the diff.
 
 ## 3. Icon
 
