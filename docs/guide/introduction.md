@@ -1,6 +1,6 @@
 # Introduction
 
-A lightweight native desktop app built with egui.
+A lightweight native desktop app.
 
 Describe what App Template does and who it is for. When it is an
 alternative to an existing app, say which one.

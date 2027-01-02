@@ -1,17 +1,10 @@
-//! Top-level application state and the root UI.
+//! Top-level application state and the root view.
 
-use eframe::egui;
+use smudge::prelude::*;
 
-/// Frames a smoke run draws before it closes the window.
-const SMOKE_FRAMES: u32 = 3;
-
-/// The application state eframe drives once per frame.
-pub struct App {
-    /// Whether the window closes itself after [`SMOKE_FRAMES`] frames.
-    smoke: bool,
-    /// Frames drawn so far, counted only during a smoke run.
-    frames: u32,
-}
+/// The application state the window keeps while it runs. State that
+/// changes lives in signals, which the view reads.
+pub struct App;
 
 impl App {
     /// Window title and human-readable app name.
@@ -21,26 +14,11 @@ impl App {
     /// compositor can match the window to its icon.
     pub const ID: &str = "app-template";
 
-    /// Creates the app. `smoke` makes it close itself after a few frames,
-    /// which CI uses to prove a build starts and renders.
-    pub fn new(smoke: bool) -> Self {
-        Self { smoke, frames: 0 }
-    }
-}
-
-impl eframe::App for App {
-    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
-        egui::CentralPanel::default().show(ui, |ui| {
-            ui.heading(Self::TITLE);
-        });
-
-        if self.smoke {
-            self.frames += 1;
-            if self.frames >= SMOKE_FRAMES {
-                ui.ctx().send_viewport_cmd(egui::ViewportCommand::Close);
-            } else {
-                ui.ctx().request_repaint();
-            }
-        }
+    /// Builds the window's contents from the state.
+    pub fn view(&self) -> AnyElement {
+        column()
+            .padding(px(16.0))
+            .child(label(Self::TITLE).font_size(22.0))
+            .into_any()
     }
 }

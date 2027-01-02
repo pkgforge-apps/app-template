@@ -1,16 +1,24 @@
 #!/bin/sh
 # Turns a fresh copy of the template into a new app, then deletes itself.
 #
-# Usage: scripts/bootstrap.sh <name> <display name> <description>
+# Usage: scripts/bootstrap.sh [--egui] <name> <display name> <description>
 #   scripts/bootstrap.sh mdview "MD View" "A fast Markdown viewer"
+#
+# The app is built on smudge. --egui builds it on egui instead, by putting
+# the files in templates/egui over the smudge ones.
 #
 # <name> is the crate, binary, repository and app id: lowercase letters,
 # digits and dashes.
 set -eu
 cd "$(dirname "$0")/.."
 
+egui=0
+if [ "${1:-}" = --egui ]; then
+    egui=1
+    shift
+fi
 if [ $# -ne 3 ]; then
-    echo "usage: $0 <name> <display name> <description>" >&2
+    echo "usage: $0 [--egui] <name> <display name> <description>" >&2
     exit 2
 fi
 name=$1
@@ -36,10 +44,17 @@ escape() {
 }
 
 script="
-s|A lightweight native desktop app built with egui|$(escape "$description")|g
+s|A lightweight native desktop app|$(escape "$description")|g
 s|App Template|$(escape "$title")|g
 s|app-template|$name|g
 "
+
+if [ "$egui" -eq 1 ]; then
+    cp -R templates/egui/. .
+fi
+rm -r templates .github/workflows/template.yml
+sed '/templates\/egui/d' .github/dependabot.yml > .github/dependabot.yml.tmp
+mv .github/dependabot.yml.tmp .github/dependabot.yml
 
 for file in Cargo.toml Cargo.lock README.md onelf.toml src/main.rs src/app.rs \
     packaging/linux/app.desktop packaging/macos/Info.plist docs/package.json \

@@ -3,7 +3,9 @@
 version: 2
 updates:
   - package-ecosystem: cargo
-    directory: /
+    directories:
+      - /
+      - /templates/egui
     schedule:
       interval: monthly
     commit-message:
